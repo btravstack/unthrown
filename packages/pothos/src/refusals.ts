@@ -15,13 +15,12 @@ import { fromSafePromise, fromSafeThrowable, Ok, type AsyncResult, type Result }
 export type CaseOf<Failure> = Failure extends { readonly _tag: infer Tag extends string }
   ? Tag
   : Failure extends { readonly code: infer Code extends string }
-    ?
-        | ("_tag" extends keyof Failure
-            ? string extends Failure["_tag"]
-              ? string
-              : Extract<Failure["_tag"], string>
-            : never)
-        | Code
+    ? | ("_tag" extends keyof Failure
+          ? string extends Failure["_tag"]
+            ? string
+            : Extract<Failure["_tag"], string>
+          : never)
+      | Code
     : never;
 
 /**
