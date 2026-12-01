@@ -8,7 +8,7 @@ sharpen the existing design are more welcome than ones that grow it.
 ## Prerequisites
 
 - **Node** `>=24.22`
-- **pnpm** `12.23.0` (pinned via `packageManager`; run `corepack enable` to get it)
+- **pnpm** `12.23.0` (pinned via `packageManager`; on Node 25 and later, run `npm install -g corepack` before `corepack enable`)
 
 ## Getting started
 
