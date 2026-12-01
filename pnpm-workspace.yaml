@@ -124,7 +124,10 @@ overrides:
   # to 6.4.3 (the first fixed version) — the docs `vitepress build` is verified
   # against it. This also drags esbuild up to a patched 0.25.x.
   # Raised to 6.4.4 for GHSA-587h-7wmj-h5pm (launch-editor Windows bypass).
-  "vite@<6.4.4": "6.4.4"
+  # Raised to 6.4.5 for GHSA-8g5g-mxqh-grgj (CVE-2026-118662): the same
+  # `server.fs.deny` class, bypassed through a query string — 6.4.5 re-checks
+  # `server.fs` after stripping the query (#22160).
+  "vite@<6.4.5": "6.4.5"
   # The same advisory affects Changesets' independent launch-editor copy.
   "launch-editor@<2.14.2": "2.14.2"
   # GHSA-92pp-h63x-v22m (request smuggling, 1.x) + GHSA-frvp-7c67-39w9 (Windows
@@ -141,9 +144,13 @@ overrides:
   # 3.1.4, then 3.1.5, then 3.1.6. GHSA-qw65-cvwx-89v3 (authority injection via
   # an unvalidated port), GHSA-58mr-gqgx-xq4g (unclosed-bracket host confusion,
   # a regression in 3.1.6) and GHSA-hrr3-gc8f-f4qj then moved it to 3.1.8, the
-  # first release patched for all eight. Scoped to the vulnerable range so
-  # future patched 3.x releases resolve normally.
-  "fast-uri@<3.1.8": "3.1.8"
+  # first release patched for all eight. GHSA-w74x-v6f9-j3xg (percent-encoded
+  # scheme decoding), GHSA-wjr9-j795-jxcr (unchecked WHATWG host
+  # canonicalization), GHSA-xhq7-xmqj-769h (relative reference normalization)
+  # and GHSA-333x-w4r6-6crp (unescaped first-segment colon) then moved it to
+  # 3.1.9, the first release patched for all twelve. Scoped to the vulnerable
+  # range so future patched 3.x releases resolve normally.
+  "fast-uri@<3.1.9": "3.1.9"
   # GHSA-c96f-x56v-gq3h: find-my-way HTTP/2 DDoS (<=9.6.0), pulled in through
   # Prisma 7's @prisma/dev dependency chain. 9.7.0 is the first published
   # patched release.
@@ -168,6 +175,27 @@ overrides:
   # GHSA-r4xh-jqrq-34v2: smol-toml quadratic-time parse() (<=1.8.0), via knip.
   # 1.9.0 is the first patched release.
   "smol-toml@<1.9.0": "1.9.0"
+  # GHSA-7589-6fvf-x4pw (CVE-2026-121707): ReDoS in Schema.TemplateLiteral's
+  # compiled regex, <=3.22.0. Reaches us through the `prisma` CLI's config
+  # loader, which pins effect 3.20.0 exactly — dev-only tooling. 3.22.1 is the
+  # first patched release; the catalog's effect 4.x is outside the affected
+  # range and stays put.
+  "effect@<3.22.1": "3.22.1"
+  # GHSA-3g3m-2fjr-6pw4 (CVE-2026-118773): an AbortSignal cancellation bypass
+  # allows post-timeout filesystem traversal, >=9 <13.0.7. Reaches us via
+  # archiver-utils under the testcontainers > archiver chain (10.x); no
+  # 10/12-line patch was published, so lift to 13.0.7, the first patched.
+  # `glob.sync` — archiver-utils' only call — is unchanged in 13.x.
+  "glob@>=9.0.0 <13.0.7": "13.0.7"
+  # GHSA-g3hv-75wg-m249 (CVE-2026-118764): DoS via globparts amplification,
+  # >=7 <11.0.1. The 9.x copy vanished with the glob lift above, and the 11.x
+  # line is already in the tree via vitepress-plugin-llms, but the remaining
+  # 10.x copy — via typedoc, and now via glob 13.x's own `^10.2.2` — cannot be
+  # lifted: minimatch 11 removed `Minimatch.matchOne`, which typedoc 0.28.20's
+  # file walker still calls (and 0.28.20 is the latest release). Accept the
+  # residual moderate and revisit when a typedoc release supports 11.x —
+  # an override to 11.x breaks the docs build (`mini.matchOne is not a
+  # function`).
 
 peerDependencyRules:
   ignoreMissing:
