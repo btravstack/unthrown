@@ -28,7 +28,7 @@ catalog:
   "@prisma/adapter-better-sqlite3": 7.10.1
   "@prisma/client": 7.10.1
   "@testcontainers/postgresql": 12.2.2
-  "@types/node": 26.6.6
+  "@types/node": 26.6.11
   "@types/pg": 8.23.1
   "@vitest/coverage-v8": 5.1.1
   better-sqlite3: 13.2.0
