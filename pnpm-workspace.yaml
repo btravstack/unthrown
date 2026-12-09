@@ -39,7 +39,7 @@ catalog:
   effect: 4.1.5
   graphql: 17.1.0
   graphql-yoga: 6.1.1
-  knip: 6.48.0
+  knip: 6.49.0
   lefthook: 2.2.2
   neverthrow: 8.2.0
   oxfmt: 0.80.0
