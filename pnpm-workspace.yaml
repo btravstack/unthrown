@@ -46,7 +46,7 @@ catalog:
   oxlint: 1.95.0
   pg: 8.23.1
   prisma: 7.10.1
-  tsdown: 0.23.7
+  tsdown: 0.23.8
   tsx: 4.23.15
   turbo: 2.11.13
   typedoc: 0.28.20
